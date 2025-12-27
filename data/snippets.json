@@ -1,0 +1,87 @@
+{
+  "typescript": [
+    "interface User { id: number; name: string; email: string; }",
+    "const fetchData = async (url: string): Promise<Response> => { return await fetch(url); }",
+    "type Status = 'pending' | 'completed' | 'failed';",
+    "function calculateTotal(items: number[]): number { return items.reduce((sum, item) => sum + item, 0); }",
+    "class ApiClient { private baseUrl: string; constructor(url: string) { this.baseUrl = url; } }",
+    "const users = users.filter((user) => user.active && user.verified);",
+    "interface Config { apiKey: string; timeout: number; retries?: number; }",
+    "const result = await Promise.all(promises.map((p) => p.catch((e) => ({ error: e }))));",
+    "type EventHandler<T> = (event: T) => void;",
+    "const debounce = <T extends (...args: any[]) => any>(fn: T, delay: number) => { let timeout: NodeJS.Timeout; return (...args: Parameters<T>) => { clearTimeout(timeout); timeout = setTimeout(() => fn(...args), delay); }; };"
+  ],
+  "javascript": [
+    "const users = users.filter(user => user.active).map(user => user.name);",
+    "function debounce(func, wait) { let timeout; return function executedFunction(...args) { const later = () => { clearTimeout(timeout); func(...args); }; clearTimeout(timeout); timeout = setTimeout(later, wait); }; }",
+    "const fetchUserData = async (userId) => { const response = await fetch(`/api/users/${userId}`); return await response.json(); }",
+    "const sum = numbers.reduce((acc, num) => acc + num, 0);",
+    "class Calculator { add(a, b) { return a + b; } multiply(a, b) { return a * b; } }",
+    "const sorted = array.sort((a, b) => a.value - b.value);",
+    "const memoize = (fn) => { const cache = {}; return (...args) => { const key = JSON.stringify(args); if (cache[key]) return cache[key]; return cache[key] = fn(...args); }; };",
+    "const pipe = (...fns) => (value) => fns.reduce((acc, fn) => fn(acc), value);",
+    "const deepClone = (obj) => JSON.parse(JSON.stringify(obj));",
+    "const throttle = (func, limit) => { let inThrottle; return function() { const args = arguments; const context = this; if (!inThrottle) { func.apply(context, args); inThrottle = true; setTimeout(() => inThrottle = false, limit); } }; };"
+  ],
+  "python": [
+    "def calculate_fibonacci(n: int) -> list[int]: return [fib(i) for i in range(n)]",
+    "class User: def __init__(self, name: str, email: str): self.name = name; self.email = email",
+    "data = [x for x in range(100) if x % 2 == 0]",
+    "async def fetch_data(url: str) -> dict: async with aiohttp.ClientSession() as session: async with session.get(url) as response: return await response.json()",
+    "def decorator(func): def wrapper(*args, **kwargs): print('Before'); result = func(*args, **kwargs); print('After'); return result; return wrapper",
+    "sorted_users = sorted(users, key=lambda u: u.age, reverse=True)",
+    "from typing import List, Optional; def process_items(items: List[str]) -> Optional[str]: return items[0] if items else None",
+    "context_manager = open('file.txt', 'r') as f: content = f.read()",
+    "def generator_function(n): for i in range(n): yield i * 2",
+    "result = sum(x**2 for x in numbers if x > 0)"
+  ],
+  "rust": [
+    "fn calculate_sum(numbers: &[i32]) -> i32 { numbers.iter().sum() }",
+    "struct User { name: String, email: String, age: u32 }",
+    "let filtered: Vec<i32> = numbers.into_iter().filter(|&x| x > 0).collect();",
+    "impl User { fn new(name: String, email: String) -> Self { Self { name, email, age: 0 } } }",
+    "match result { Ok(value) => println!(\"{}\", value), Err(e) => eprintln!(\"Error: {}\", e) }",
+    "async fn fetch_data(url: &str) -> Result<String, reqwest::Error> { reqwest::get(url).await?.text().await }",
+    "let mut map = HashMap::new(); map.insert(\"key\".to_string(), \"value\".to_string());",
+    "fn process_option(opt: Option<i32>) -> i32 { opt.unwrap_or(0) }",
+    "trait Display { fn display(&self) -> String; }",
+    "let result: Result<i32, String> = Ok(42);"
+  ],
+  "go": [
+    "func calculateSum(numbers []int) int { sum := 0; for _, num := range numbers { sum += num } return sum }",
+    "type User struct { Name string; Email string; Age int }",
+    "func (u *User) GetFullInfo() string { return fmt.Sprintf(\"%s (%s)\", u.Name, u.Email) }",
+    "filtered := make([]int, 0); for _, v := range numbers { if v > 0 { filtered = append(filtered, v) } }",
+    "func fetchData(url string) ([]byte, error) { resp, err := http.Get(url); if err != nil { return nil, err }; defer resp.Body.Close(); return io.ReadAll(resp.Body) }",
+    "var wg sync.WaitGroup; for i := 0; i < 10; i++ { wg.Add(1); go func(id int) { defer wg.Done(); process(id) }(i) }; wg.Wait()",
+    "if err != nil { log.Fatal(err) }",
+    "ch := make(chan int, 10); go func() { ch <- 42 }(); value := <-ch",
+    "type Handler interface { Handle(request Request) Response }",
+    "result := make(map[string]int); result[\"key\"] = 42"
+  ],
+  "java": [
+    "public class User { private String name; private String email; public User(String name, String email) { this.name = name; this.email = email; } }",
+    "List<String> filtered = users.stream().filter(u -> u.isActive()).map(User::getName).collect(Collectors.toList());",
+    "public Optional<User> findUserById(Long id) { return users.stream().filter(u -> u.getId().equals(id)).findFirst(); }",
+    "interface Processor<T> { T process(T input); }",
+    "public CompletableFuture<String> fetchData(String url) { return CompletableFuture.supplyAsync(() -> { return httpClient.get(url); }); }",
+    "Map<String, Integer> counts = new HashMap<>(); counts.put(\"key\", 42);",
+    "try (BufferedReader reader = Files.newBufferedReader(path)) { return reader.lines().collect(Collectors.toList()); }",
+    "class Calculator { public static int add(int a, int b) { return a + b; } }",
+    "Predicate<String> isValid = s -> s != null && !s.isEmpty();",
+    "List<Integer> squares = numbers.stream().map(n -> n * n).collect(Collectors.toList());"
+  ],
+  "cpp": [
+    "#include <vector>; #include <algorithm>; std::vector<int> numbers = {1, 2, 3, 4, 5};",
+    "class User { private: std::string name; std::string email; public: User(const std::string& n, const std::string& e) : name(n), email(e) {} };",
+    "auto result = std::find_if(vec.begin(), vec.end(), [](int x) { return x > 10; });",
+    "template<typename T> T calculateSum(const std::vector<T>& vec) { return std::accumulate(vec.begin(), vec.end(), T{}); }",
+    "std::unique_ptr<Resource> resource = std::make_unique<Resource>();",
+    "for (const auto& item : container) { process(item); }",
+    "std::map<std::string, int> counts; counts[\"key\"] = 42;",
+    "void processData(std::vector<int>& data) { std::sort(data.begin(), data.end()); }",
+    "auto lambda = [](int x, int y) { return x + y; };",
+    "std::async(std::launch::async, []() { return compute(); });"
+  ]
+}
+

@@ -1,0 +1,17 @@
+{
+  "name": "DevType",
+  "short_name": "DevType",
+  "description": "Master your coding speed with real code snippets",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e1e1e",
+  "theme_color": "#569cd6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+
